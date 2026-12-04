@@ -1,0 +1,51 @@
+* {
+    font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.isMainSection {
+    width: 100%;
+
+    .isContentSection {
+        border: 1px solid #0000002b;
+        margin: 0 auto;
+        width: 90%;
+
+        .isfilterDetails{
+            border: 1px solid #0000002b;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            padding: 0.25em;
+        }
+
+        .isFilterSection{
+            padding: 0.5em;
+
+            .isLeftAlign{
+                float: left;
+            }
+
+            .isRightAlign{
+                float: right;
+            }
+        }
+
+        .isCustomTable {
+            margin-top: 1em;
+            padding: 0.25em;
+            width: 50%;
+
+            th {
+                font-weight: bold;
+            }
+        }
+    }
+
+}

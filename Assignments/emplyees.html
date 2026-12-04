@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Employee CRUD Operations</title>
+    <link rel="stylesheet" href="globalStyles.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+</head>
+
+<body>
+
+    <div class="isMainSection">
+        <div class="isContentSection rounded-2">
+
+            <h2 class="bg-primary text-white mb-0">Employee Info</h2>
+            <p class="alert alert-info fw-bold mb-0 px-2 py-3 text-center" id="message"></p>
+
+            <!-- Search Employee Filter-->
+            <div class="accordion" id="accordionBasic">
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                            Filters:
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse hide" aria-labelledby="headingOne"
+                        data-bs-parent="#accordionBasic">
+                        <div class="accordion-body">
+                            <div class="isFilterSection clearfix">
+                                <div class="d-flex bd-highlight">
+                                    <div class="flex-fill form-floating">
+                                        <input class="form-control" type="number" id="findId"
+                                            placeholder="Find By Employee ID" />
+                                        <label for="findId">Employee ID</label>
+                                    </div>
+
+                                    <div class="flex-fill form-floating">
+                                        <div class="d-flex bd-highlight isfilterDetails">
+                                            <div class="flex-fill form-floating">
+                                                <input class="form-control" type="text" id="isExperience"
+                                                    placeholder="Filter By Skill" oninput="filterBySkill()" />
+                                                <label for="isExperience">Enter Employee Experience</label>
+                                            </div>
+                                            <div class="flex-fill form-floating">
+                                                <select class="form-select" id="isExperience"
+                                                    onchange="sortEmployees()">
+                                                    <option value="">Sort By Experience</option>
+                                                    <option value="asc">Low To High</option>
+                                                    <option value="desc">High To Low</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex-fill form-floating">
+                                        <input class="btn btn-primary ms-2 mt-2" type="button" onclick="findEmployee()"
+                                            value="Find Employee">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button fw-bold" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Employee Details: (Add, Edit, Delete)
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse hide" aria-labelledby="headingTwo"
+                        data-bs-parent="#accordionBasic">
+                        <div class="accordion-body">
+                            <!-- Employee Input Fields -->
+                            <div class="isFilterSection clearfix">
+                                <!-- flex-fill can be used for responsive cases as well with the help of .flex-{sm|md|lg|xl|xxl}-fill class -->
+                                <h5>Employee Details: (Add, Edit, Delete)</h5>
+                                <div class="d-flex bd-highlight isfilterDetails">
+                                    <div class="flex-fill form-floating">
+                                        <input class="form-control" type="number" id="empId"
+                                            placeholder="Employee ID" />
+                                        <label for="empId">Employee ID</label>
+                                    </div>
+
+                                    <div class="flex-fill form-floating">
+                                        <input class="form-control" type="text" id="empName"
+                                            placeholder="Employee Name" />
+                                        <label for="empName">Employee Name</label>
+                                    </div>
+
+                                    <div class="flex-fill form-floating">
+                                        <input class="form-control" type="text" id="empSkills"
+                                            placeholder="Skills (React, Node)" />
+                                        <label for="empSkills">Employee Skills</label>
+                                    </div>
+
+                                    <div class="flex-fill form-floating">
+                                        <input class="form-control" type="number" id="empExperience"
+                                            placeholder="Experience" />
+                                        <label for="empExperience">Employee Work Experience</label>
+                                    </div>
+                                </div>
+                                <div class="d-flex bd-highlight float-end mt-3">
+                                    <input class="btn btn-primary" type="button" onclick="addEmployee()" value="Add" />
+                                    <input class="btn btn-success ms-2" type="button" onclick="updateEmployee()"
+                                        value="Update" />
+                                    <input class="btn btn-danger ms-2" type="button" onclick="deleteEmployee()"
+                                        value="Delete" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Average Experience -->
+            <h3 id="averageExperience"></h3>
+
+            <!-- Employee Table -->
+            <table class="table table-sm table-striped table-hover" cellpadding="10" cellspacing="0" id="employeeTable">
+                <thead>
+                    <tr>
+                        <th>Emp. Id</th>
+                        <th>Emp. Name</th>
+                        <th>Emp. Skills</th>
+                        <th>Work Experience</th>
+                    </tr>
+                </thead>
+
+                <tbody id="employeeBody">
+                    <!-- Data will come from JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    </div>
+
+    <script src="empl_data.js"></script>
+
+</body>
+
+</html>
